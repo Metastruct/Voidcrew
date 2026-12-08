@@ -78,7 +78,6 @@ GLOBAL_LIST_INIT(metal_recipes, list ( \
 	//METASTRUCT EDIT BEGIN: ADD CRAFTABLE SHELVES
 	new /datum/stack_recipe_list("Racks and Shelves", list( \
 		new/datum/stack_recipe("rack parts", /obj/item/rack_parts, category = CAT_FURNITURE), \
-		new/datum/stack_recipe("Cargo shelf parts", /obj/item/rack_parts/cargo_shelf, 4, category = CAT_FURNITURE), \
 		new/datum/stack_recipe("Gun shelf parts", /obj/item/rack_parts/gun, 2, category = CAT_FURNITURE), \
 		new/datum/stack_recipe("Shelf parts", /obj/item/rack_parts/shelf, 2, category = CAT_FURNITURE), \
 	)),
