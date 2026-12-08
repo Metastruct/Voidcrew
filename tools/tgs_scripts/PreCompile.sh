@@ -34,24 +34,14 @@ cd ..
 
 #
 cd "$original_dir"
-# update dreamluau
-if [ ! -d "dreamluau" ]; then
-	echo "Cloning dreamluau..."
-	git clone https://github.com/tgstation/dreamluau
-	cd dreamluau
-	~/.cargo/bin/rustup target add i686-unknown-linux-gnu
-else
-	echo "Fetching dreamlaua..."
-	cd dreamluau
-	git fetch
-	~/.cargo/bin/rustup target add i686-unknown-linux-gnu
-fi
-
-echo "Deploying Dreamlaua..."
-git checkout "$DREAMLUAU_VERSION"
-env PKG_CONFIG_ALLOW_CROSS=1 ~/.cargo/bin/cargo build --ignore-rust-version --release --target=i686-unknown-linux-gnu
-cp -f target/i686-unknown-linux-gnu/release/libdreamluau.so "$1/libdreamluau.so"
-cd ..
+# Deploy dreamluau from the prebuilt release. Building 0.1.x from source fails on
+# current Rust: it pulls meowtonin from git and mlua 0.9.7, which hit the
+# never-type fallback change (rust-lang/rust#148922). The release .so is the same
+# version the DM side expects.
+echo "Deploying Dreamlaua (prebuilt $DREAMLUAU_VERSION)..."
+curl -fsSL -o "$1/libdreamluau.so" \
+	"https://github.com/$DREAMLUAU_REPO/releases/download/$DREAMLUAU_VERSION/libdreamluau.so"
+chmod +x "$1/libdreamluau.so"
 
 # compile tgui
 echo "Compiling tgui..."
