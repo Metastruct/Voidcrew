@@ -182,7 +182,7 @@
 		if(PLANE_TO_TRUE(part_image.plane) == EMISSIVE_PLANE)
 			continue
 		if(reshaped)
-			dressed.apply_height_filters(part_image)
+			dressed.apply_height(part_image, ENTIRE_BODY)
 		overlays += part_image
 	if(!dressed || (dressed.bodyshape & (BODYSHAPE_MONKEY | BODYSHAPE_DIGITIGRADE)))
 		return

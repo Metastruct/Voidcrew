@@ -100,7 +100,7 @@
 			var/mob/living/carbon/human/as_human = src
 			if(as_human.mob_height != HUMAN_HEIGHT_MEDIUM)
 				for(var/image/gore_image as anything in hole)
-					as_human.apply_height_filters(gore_image)
+					as_human.apply_height(gore_image, ENTIRE_BODY)
 		hv_gore_overlays += hole
 	add_overlay(hv_gore_overlays)
 
@@ -118,7 +118,7 @@
 		var/mob/living/carbon/human/as_human = src
 		if(as_human.mob_height != HUMAN_HEIGHT_MEDIUM)
 			for(var/image/gore_image as anything in images)
-				as_human.apply_height_filters(gore_image)
+				as_human.apply_height(gore_image, ENTIRE_BODY)
 	return images
 
 /// The skull-wound icon state prefix for a wound level of 1 to 3.

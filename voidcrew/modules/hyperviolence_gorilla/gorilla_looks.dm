@@ -159,7 +159,7 @@ GLOBAL_LIST_INIT(gorilla_hand_points, list(
 		var/mob/living/carbon/human/as_human = src
 		if(as_human.mob_height != HUMAN_HEIGHT_MEDIUM)
 			for(var/image/snap_image as anything in images)
-				as_human.apply_height_filters(snap_image)
+				as_human.apply_height(snap_image, ENTIRE_BODY)
 	gorilla_snap_overlays = images
 	add_overlay(gorilla_snap_overlays)
 
