@@ -3,6 +3,8 @@
 
 #include "code\controllers\subsystem\ticker.dm"
 #include "code\datums\world_topic.dm"
+#include "code\modules\objects\shelf.dm"
+#include "code\modules\storage\wall_locker.dm"
 #include "modules\chat_colors\code\chat_color.dm"
 #include "modules\chat_colors\code\say_chat_colors.dm"
 #include "modules\clientside_chatbox\code\client_procs.dm"
