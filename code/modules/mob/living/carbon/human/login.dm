@@ -4,7 +4,14 @@
 	dna?.species?.on_owner_login(src)
 
 	if(SStts.tts_enabled && !voice)
-		voice = pick(SStts.available_speakers)
+		// META EDIT - ADDITION - START - TTS_DEFAULT_NONE
+		// A "None" voice is stored as an empty voice, so refilling it here with a random
+		// speaker would silently undo the player's choice. Upstream's fallback only makes
+		// sense for a mob whose voice preference is genuinely unset.
+		var/login_voice = client?.prefs?.read_preference(/datum/preference/choiced/voice)
+		if(login_voice != TTS_VOICE_NONE)
+			voice = pick(SStts.available_speakers)
+		// META EDIT - ADDITION - END - TTS_DEFAULT_NONE
 
 	if(!LAZYLEN(afk_thefts))
 		return
