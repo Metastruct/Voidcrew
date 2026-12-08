@@ -322,7 +322,7 @@
 					glow.even_cycle = !glow.even_cycle
 		if(prob(2))  // Unique effects for the dance floor that show up randomly to mix things up
 			INVOKE_ASYNC(src, PROC_REF(hierofunk))
-		sleep(music_player.selection.song_beat)
+		sleep(music_player.selection.song_beat || 1 SECONDS) // META EDIT - CHANGE dont explode the server if there is no song_beat
 		if(QDELETED(src))
 			return
 
