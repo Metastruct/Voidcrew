@@ -1,0 +1,40 @@
+{
+ "_note": "All numbers are 1x pixels. Multiply by the integer scale s.",
+ "scale": {
+  "rule": "s = clamp(min(floor(paneH / 360), floor(paneW / min_width)), 1, 4)",
+  "min_width": 472,
+  "base_height": 360
+ },
+ "frame": {
+  "file": "frame_9slice.png",
+  "size": [
+   132,
+   28
+  ],
+  "slice": {
+   "top": 18,
+   "right": 64,
+   "bottom": 6,
+   "left": 64
+  },
+  "note": "Covers the whole pane. Centre is transparent; draw it over the screen."
+ },
+ "screen": {
+  "inset": {
+   "top": 15,
+   "left": 13,
+   "right": 13,
+   "bottom": 3
+  },
+  "note": "Glass rect inside the whole bezel. The frame paints rounded corner pixels on top of it."
+ },
+ "strip_top": {
+  "file": "strip_top.png",
+  "size": [
+   61,
+   8
+  ],
+  "top": 3,
+  "center_x": true
+ }
+}

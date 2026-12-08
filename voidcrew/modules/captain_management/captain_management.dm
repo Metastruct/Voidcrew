@@ -76,7 +76,10 @@
 		existing.build_all_button_icons(UPDATE_BUTTON_NAME)
 		return existing
 
-	var/datum/action/innate/captain_management/granted = new(captain, ship)
+	// Linked to the mind, not the body: command is held by the mind (is_ship_captain_mind),
+	// so the button has to follow it into a clone, borg shell or any other new body. A
+	// mind-targeted action re-grants itself on COMSIG_MIND_TRANSFERRED.
+	var/datum/action/innate/captain_management/granted = new(captain.mind || captain, ship)
 	granted.Grant(captain)
 	return granted
 
@@ -129,6 +132,7 @@
 	data["joining_allowed"] = ship.joining_allowed
 	data["join_password"] = ship.join_password || ""
 	data["can_set_password"] = ship.can_have_join_password()
+	data["password_price"] = SHIP_PASSWORD_PRICE
 	data["crew_only_airlocks"] = ship.crew_only_airlocks
 
 	// Check if user is still captain
@@ -262,8 +266,8 @@
 			return TRUE
 
 		if("set_password")
-			// set_join_password handles validation, the fleet-hull refusal, feedback, and logging
-			ship.set_join_password(params["password"], captain)
+			// buy_join_password takes the payment, and sleeps on the database doing so
+			INVOKE_ASYNC(ship, TYPE_PROC_REF(/obj/structure/overmap/ship, buy_join_password), params["password"], captain)
 			return TRUE
 
 		if("reset_join_access")
