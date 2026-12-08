@@ -1,0 +1,65 @@
+/*
+ * Dock terminal lobby: bezel pieces.
+ * Every size is a 1x pixel count times --s, the integer pixel-art scale set on .lt-bezel
+ * (see bezel.json "scale"). Image URLs are relative: this file is served in the same asset
+ * namespace as the PNGs next to it.
+ *
+ * Structure:
+ *   .lt-bezel                      (--s; fills the pane)
+ *     .lt-screen                   glass rect; the terminal draws inside it
+ *     .lt-frame                    9-slice frame over the whole pane, drawn over the screen
+ *       .lt-strip                  service lamps, top centre
+ */
+
+.lt-bezel {
+  --s: 1;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #43365a;
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+.lt-bezel * {
+  image-rendering: pixelated;
+}
+
+/* Glass rect. bottom = the frame's 3px bottom rail. */
+.lt-screen {
+  position: absolute;
+  top: calc(var(--s) * 15px);
+  left: calc(var(--s) * 13px);
+  right: calc(var(--s) * 13px);
+  bottom: calc(var(--s) * 3px);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.lt-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: calc(var(--s) * 18px) calc(var(--s) * 64px) calc(var(--s) * 6px);
+  border-image-source: url('frame_9slice.png');
+  border-image-slice: 18 64 6 64;
+  border-image-repeat: stretch;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.lt-strip {
+  position: absolute;
+  /* relative to the frame's padding box, which starts inside the 18px top border */
+  top: calc(var(--s) * -15px);
+  left: calc(50% - var(--s) * 30px);
+  /* snap the centre to the pixel grid so an odd width doesn't split a pixel */
+  left: calc(round(down, 50%, var(--s) * 1px) - var(--s) * 30px);
+  width: calc(var(--s) * 61px);
+  height: calc(var(--s) * 8px);
+  background: url('strip_top.png') 0 0 / 100% 100% no-repeat;
+}
