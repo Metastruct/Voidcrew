@@ -3,7 +3,7 @@
 // Exposes a JSON list of in-game players (name, job, AFK, headshot) via the standard
 // `?playerlist` world topic, for external tooling such as a website status page.
 //
-// PORTED FROM: Bubberstation modular_zzmeta/code/datums/world_topic.dm
+// PORTED FROM: Bubberstation modular_zzmeta/code/datums/playerlist.dm
 //
 // Headshots: Bubber stores a player-uploaded image URL in `dna.features["headshot"]`.
 // Voidcrew has no such upload preference (yet), so when it's absent we fall back to
@@ -33,9 +33,11 @@
 			continue
 
 		var/list/entry = list()
+		entry["ckey"] = player_client.ckey
 		entry["name"] = character.real_name || character.name
 		entry["job"] = character.mind.assigned_role?.title
 		entry["afk"] = !!player_client.is_afk()
+		entry["observing"] = isobserver(character)
 
 		var/headshot = meta_playerlist_headshot(character)
 		if(headshot)

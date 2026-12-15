@@ -2,7 +2,7 @@
 // See readme.md for the rules.
 
 #include "code\controllers\subsystem\ticker.dm"
-#include "code\datums\world_topic.dm"
+#include "code\datums\playerlist.dm"
 #include "code\modules\objects\shelf.dm"
 #include "code\modules\storage\wall_locker.dm"
 #include "modules\chat_colors\code\chat_color.dm"
