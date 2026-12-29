@@ -80,6 +80,19 @@
 		user.flick_overlay_static(overlay, 50)
 		playsound(get_turf(user), 'modular_bubber/sound/skyrat/emotes/emotes/realize.ogg', 25, TRUE)
 
+/datum/emote/living/annoyed
+	key = "annoyed"
+	key_third_person = "is annoyed"
+
+/datum/emote/living/annoyed/run_emote(mob/living/user, params, type_override, intentional)
+	. = ..()
+	if(isliving(user) && get_toggle(user))
+		var/mutable_appearance/overlay = mutable_appearance(overlay_emote, "annoyed", ABOVE_MOB_LAYER)
+		overlay.pixel_x = 10
+		overlay.pixel_y = 10
+		user.flick_overlay_static(overlay, 50)
+		playsound(get_turf(user), 'modular_bubber/sound/skyrat/emotes/emotes/annoyed.ogg', 25, TRUE)
+
 // ---------------------------------------------------------------------------
 // Emote bodypart overlays (drool, tongue) + tongue emote + drool overlay usage
 // ---------------------------------------------------------------------------

@@ -132,3 +132,6 @@
 #include "modules\emotes\code\laugh_scream_preferences.dm"
 #include "modules\emotes\code\species_screams.dm"
 #include "modules\emotes\code\jump.dm"
+#include "code\modules\emotes\emotes.dm"
+#include "code\modules\mob\living\emote.dm"
+#include "code\modules\mob\living\carbon\human\emote.dm"
