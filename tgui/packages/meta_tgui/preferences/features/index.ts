@@ -3,3 +3,5 @@
 
 export * from './customization';
 export * from './tts';
+export * from './laugh_scream';
+export * from './emote_overlay';

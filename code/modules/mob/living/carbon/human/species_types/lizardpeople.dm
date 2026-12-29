@@ -55,10 +55,12 @@
 	return features
 
 /datum/species/lizard/get_scream_sound(mob/living/carbon/human/lizard)
+	// PORT EDIT - CHANGE - BUBBER_EMOTES: added the Bubber lizard scream to the pool.
 	return pick(
 		'sound/mobs/humanoids/lizard/lizard_scream_1.ogg',
 		'sound/mobs/humanoids/lizard/lizard_scream_2.ogg',
 		'sound/mobs/humanoids/lizard/lizard_scream_3.ogg',
+		'modular_bubber/sound/skyrat/emotes/voice/scream_lizard.ogg',
 	)
 
 /datum/species/lizard/get_cough_sound(mob/living/carbon/human/lizard)

@@ -198,14 +198,39 @@
 
 	var/mob/living/carbon/human/human_user = user
 	if(human_user.physique == FEMALE)
+		// PORT EDIT - CHANGE - BUBBER_EMOTES: merged the Bubber gasp pool.
+		// ORIGINAL:
+		// return pick(
+		//	'sound/mobs/humanoids/human/gasp/gasp_female1.ogg',
+		//	'sound/mobs/humanoids/human/gasp/gasp_female2.ogg',
+		//	'sound/mobs/humanoids/human/gasp/gasp_female3.ogg',
+		//	)
 		return pick(
 			'sound/mobs/humanoids/human/gasp/gasp_female1.ogg',
 			'sound/mobs/humanoids/human/gasp/gasp_female2.ogg',
 			'sound/mobs/humanoids/human/gasp/gasp_female3.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/female/gasp_f1.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/female/gasp_f2.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/female/gasp_f3.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/female/gasp_f4.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/female/gasp_f5.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/female/gasp_f6.ogg',
 			)
+	// PORT EDIT - CHANGE - BUBBER_EMOTES: merged the Bubber gasp pool.
+	// ORIGINAL:
+	// return pick(
+	//	'sound/mobs/humanoids/human/gasp/gasp_male1.ogg',
+	//	'sound/mobs/humanoids/human/gasp/gasp_male2.ogg',
+	//	)
 	return pick(
 		'sound/mobs/humanoids/human/gasp/gasp_male1.ogg',
 		'sound/mobs/humanoids/human/gasp/gasp_male2.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/male/gasp_m1.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/male/gasp_m2.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/male/gasp_m3.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/male/gasp_m4.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/male/gasp_m5.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/male/gasp_m6.ogg',
 		)
 
 /datum/emote/living/gasp/shock
@@ -298,6 +323,12 @@
 /datum/emote/living/laugh/get_sound(mob/living/carbon/human/user)
 	if(!istype(user))
 		return
+	// PORT EDIT - ADDITION - BUBBER_EMOTES: the character's selected laugh type wins.
+	// ORIGINAL: return user.dna.species.get_laugh_sound(user)
+	if(user.selected_laugh)
+		var/list/laugh_sounds = (user.physique == MALE || !length(user.selected_laugh.female_laughsounds)) ? user.selected_laugh.male_laughsounds : user.selected_laugh.female_laughsounds
+		if(length(laugh_sounds))
+			return pick(laugh_sounds)
 	return user.dna.species.get_laugh_sound(user)
 
 /datum/emote/living/look
@@ -496,7 +527,9 @@
 // eventually we want to give species their own "snoring" sounds
 /datum/emote/living/snore/get_sound(mob/living/carbon/human/user)
 	if(!istype(user))
-		return
+		// PORT EDIT - CHANGE - BUBBER_EMOTES: non-humans get Bubber's snore instead of silence.
+		// ORIGINAL: return
+		return 'modular_bubber/sound/skyrat/emotes/emotes/snore.ogg'
 	return user.dna.species.get_snore_sound(user)
 
 /datum/emote/living/stare

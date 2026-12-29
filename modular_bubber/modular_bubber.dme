@@ -17,6 +17,7 @@
 #include "__DEFINES\body_markings.dm"
 #include "__DEFINES\pixel_shift.dm"
 #include "__DEFINES\looc.dm"
+#include "__DEFINES\emotes.dm"
 
 // ---------------------------------------------------------------------------
 // Framework
@@ -123,3 +124,11 @@
 #include "modules\looc\code\looc.dm"
 #include "modules\looc\code\looc_preferences.dm"
 #include "modules\looc\code\looc_keybind.dm"
+#include "modules\emotes\code\emotes.dm"
+#include "modules\emotes\code\overlay_emotes.dm"
+#include "modules\emotes\code\emote_overlay_pref.dm"
+#include "modules\emotes\code\synth_emotes.dm"
+#include "modules\emotes\code\laugh_scream_types.dm"
+#include "modules\emotes\code\laugh_scream_preferences.dm"
+#include "modules\emotes\code\species_screams.dm"
+#include "modules\emotes\code\jump.dm"

@@ -24,7 +24,9 @@
 
 /datum/element/muffles_speech/proc/emote_override(mob/living/source, key, params, type_override, intentional, datum/emote/emote)
 	SIGNAL_HANDLER
-	if(!emote.hands_use_check && (emote.emote_type & EMOTE_AUDIBLE))
+	// PORT EDIT - CHANGE - BUBBER_EMOTES: muzzle_ignore lets an emote sound through a muzzle.
+	// ORIGINAL: if(!emote.hands_use_check && (emote.emote_type & EMOTE_AUDIBLE))
+	if(!emote.muzzle_ignore && !emote.hands_use_check && (emote.emote_type & EMOTE_AUDIBLE))
 		source.audible_message("makes a [pick("strong ", "weak ", "")]noise.", audible_message_flags = EMOTE_MESSAGE|ALWAYS_SHOW_SELF_MESSAGE)
 		return COMPONENT_CANT_EMOTE
 	return NONE

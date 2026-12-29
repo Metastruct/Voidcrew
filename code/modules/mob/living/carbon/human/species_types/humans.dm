@@ -16,6 +16,8 @@
 	if(human.physique == MALE)
 		if(prob(1))
 			return 'sound/mobs/humanoids/human/scream/wilhelm_scream.ogg'
+		// PORT EDIT - CHANGE - START - BUBBER_EMOTES: merged the Bubber scream pool.
+		// ORIGINAL: return pick('sound/mobs/humanoids/human/scream/malescream_1.ogg', ... _6.ogg)
 		return pick(
 			'sound/mobs/humanoids/human/scream/malescream_1.ogg',
 			'sound/mobs/humanoids/human/scream/malescream_2.ogg',
@@ -23,18 +25,23 @@
 			'sound/mobs/humanoids/human/scream/malescream_4.ogg',
 			'sound/mobs/humanoids/human/scream/malescream_5.ogg',
 			'sound/mobs/humanoids/human/scream/malescream_6.ogg',
+			'modular_bubber/sound/skyrat/emotes/voice/scream_m1.ogg',
+			'modular_bubber/sound/skyrat/emotes/voice/scream_m2.ogg',
 		)
-
+	// PORT EDIT - CHANGE - BUBBER_EMOTES: merged the Bubber scream pool (see above).
 	return pick(
 		'sound/mobs/humanoids/human/scream/femalescream_1.ogg',
 		'sound/mobs/humanoids/human/scream/femalescream_2.ogg',
 		'sound/mobs/humanoids/human/scream/femalescream_3.ogg',
 		'sound/mobs/humanoids/human/scream/femalescream_4.ogg',
 		'sound/mobs/humanoids/human/scream/femalescream_5.ogg',
+		'modular_bubber/sound/skyrat/emotes/voice/scream_f1.ogg',
+		'modular_bubber/sound/skyrat/emotes/voice/scream_f2.ogg',
 	)
 
 /datum/species/human/get_cough_sound(mob/living/carbon/human/human)
 	if(human.physique == FEMALE)
+		// PORT EDIT - CHANGE - BUBBER_EMOTES: merged the Bubber cough pool.
 		return pick(
 			'sound/mobs/humanoids/human/cough/female_cough1.ogg',
 			'sound/mobs/humanoids/human/cough/female_cough2.ogg',
@@ -42,7 +49,11 @@
 			'sound/mobs/humanoids/human/cough/female_cough4.ogg',
 			'sound/mobs/humanoids/human/cough/female_cough5.ogg',
 			'sound/mobs/humanoids/human/cough/female_cough6.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/female/female_cough_1.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/female/female_cough_2.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/female/female_cough_3.ogg',
 		)
+	// PORT EDIT - CHANGE - BUBBER_EMOTES: merged the Bubber cough pool.
 	return pick(
 		'sound/mobs/humanoids/human/cough/male_cough1.ogg',
 		'sound/mobs/humanoids/human/cough/male_cough2.ogg',
@@ -50,6 +61,9 @@
 		'sound/mobs/humanoids/human/cough/male_cough4.ogg',
 		'sound/mobs/humanoids/human/cough/male_cough5.ogg',
 		'sound/mobs/humanoids/human/cough/male_cough6.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/male/male_cough_1.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/male/male_cough_2.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/male/male_cough_3.ogg',
 	)
 
 /datum/species/human/get_cry_sound(mob/living/carbon/human/human)
@@ -67,12 +81,28 @@
 
 /datum/species/human/get_sneeze_sound(mob/living/carbon/human/human)
 	if(human.physique == FEMALE)
-		return 'sound/mobs/humanoids/human/sneeze/female_sneeze1.ogg'
-	return 'sound/mobs/humanoids/human/sneeze/male_sneeze1.ogg'
+		// PORT EDIT - CHANGE - BUBBER_EMOTES: added the Bubber sneeze to the pool.
+		// ORIGINAL: return 'sound/mobs/humanoids/human/sneeze/female_sneeze1.ogg'
+		return pick(
+			'sound/mobs/humanoids/human/sneeze/female_sneeze1.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/female/female_sneeze.ogg',
+			)
+	// PORT EDIT - CHANGE - BUBBER_EMOTES: added the Bubber sneeze to the pool.
+	// ORIGINAL: return 'sound/mobs/humanoids/human/sneeze/male_sneeze1.ogg'
+	return pick(
+		'sound/mobs/humanoids/human/sneeze/male_sneeze1.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/male/male_sneeze.ogg',
+		)
 
 /datum/species/human/get_laugh_sound(mob/living/carbon/human/human)
 	if(human.physique == FEMALE)
-		return 'sound/mobs/humanoids/human/laugh/womanlaugh.ogg'
+		// PORT EDIT - CHANGE - BUBBER_EMOTES: merged the Bubber giggle pool.
+		// ORIGINAL: return 'sound/mobs/humanoids/human/laugh/womanlaugh.ogg'
+		return pick(
+			'sound/mobs/humanoids/human/laugh/womanlaugh.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/female/female_giggle_1.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/female/female_giggle_2.ogg',
+			)
 	return pick(
 		'sound/mobs/humanoids/human/laugh/manlaugh1.ogg',
 		'sound/mobs/humanoids/human/laugh/manlaugh2.ogg',
@@ -85,8 +115,18 @@
 
 /datum/species/human/get_sniff_sound(mob/living/carbon/human/human)
 	if(human.physique == FEMALE)
-		return 'sound/mobs/humanoids/human/sniff/female_sniff.ogg'
-	return 'sound/mobs/humanoids/human/sniff/male_sniff.ogg'
+		// PORT EDIT - CHANGE - BUBBER_EMOTES: added the Bubber sniff to the pool.
+		// ORIGINAL: return 'sound/mobs/humanoids/human/sniff/female_sniff.ogg'
+		return pick(
+			'sound/mobs/humanoids/human/sniff/female_sniff.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/female/female_sniff.ogg',
+			)
+	// PORT EDIT - CHANGE - BUBBER_EMOTES: added the Bubber sniff to the pool.
+	// ORIGINAL: return 'sound/mobs/humanoids/human/sniff/male_sniff.ogg'
+	return pick(
+		'sound/mobs/humanoids/human/sniff/male_sniff.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/male/male_sniff.ogg',
+		)
 
 /datum/species/human/get_snore_sound(mob/living/carbon/human/human)
 	if(human.physique == FEMALE)

@@ -45,11 +45,24 @@
 
 /datum/species/human/felinid/get_laugh_sound(mob/living/carbon/human/felinid)
 	if(felinid.physique == FEMALE)
-		return 'sound/mobs/humanoids/human/laugh/womanlaugh.ogg'
+		// PORT EDIT - CHANGE - BUBBER_EMOTES: merged the Bubber feline laugh pool.
+		// ORIGINAL: return 'sound/mobs/humanoids/human/laugh/womanlaugh.ogg'
+		return pick(
+			'sound/mobs/humanoids/human/laugh/womanlaugh.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/nyahaha1.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/nyahaha2.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/nyaha.ogg',
+			'modular_bubber/sound/skyrat/emotes/emotes/nyahehe.ogg',
+			)
+	// PORT EDIT - CHANGE - BUBBER_EMOTES: merged the Bubber feline laugh pool.
 	return pick(
 		'sound/mobs/humanoids/human/laugh/manlaugh1.ogg',
 		'sound/mobs/humanoids/human/laugh/manlaugh2.ogg',
-	)
+		'modular_bubber/sound/skyrat/emotes/emotes/nyahaha1.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/nyahaha2.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/nyaha.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/nyahehe.ogg',
+		)
 
 
 /datum/species/human/felinid/get_cough_sound(mob/living/carbon/human/felinid)

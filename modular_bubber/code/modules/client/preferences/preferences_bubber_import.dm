@@ -333,6 +333,17 @@ GLOBAL_LIST_INIT(bubber_part_color_keys, list(
 	if(isnum(bubber["blooper_pitch_range"]))
 		out["bark_pitch_range"] = VOICE_DEFAULT_MINVARY + (VOICE_DEFAULT_MAXVARY - VOICE_DEFAULT_MINVARY) * (clamp(bubber["blooper_pitch_range"], 0, 100) / 100)
 
+	// --- Laugh / scream voice types (Bubber's character_laugh / character_scream) ---
+	// Bubber stores the selected type's display name. Only carry it over when the port
+	// has that exact type (Bubber's vox/serpentid types weren't ported); otherwise the
+	// character keeps Voidcrew's species-default laugh/scream.
+	var/raw_laugh = bubber["character_laugh"]
+	if(istext(raw_laugh) && (raw_laugh in GLOB.laugh_types))
+		out["character_laugh"] = raw_laugh
+	var/raw_scream = bubber["character_scream"]
+	if(istext(raw_scream) && (raw_scream in GLOB.scream_types))
+		out["character_scream"] = raw_scream
+
 	// --- Blood colour (Bubber's "Blood Pigmentation" quirk) ---
 	// Bubber stores a colour for every character (default black) but only applies it with
 	// the quirk, so only import it when the quirk is actually present.

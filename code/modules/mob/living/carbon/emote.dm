@@ -18,11 +18,23 @@
 /datum/emote/living/carbon/clap/get_sound(mob/living/user)
 	if(!user.get_bodypart(BODY_ZONE_L_ARM) || !user.get_bodypart(BODY_ZONE_R_ARM))
 		return
+	// PORT EDIT - CHANGE - BUBBER_EMOTES: merged the Bubber clap pool.
+	// ORIGINAL:
+	// return pick(
+	//	'sound/mobs/humanoids/human/clap/clap1.ogg',
+	//	'sound/mobs/humanoids/human/clap/clap2.ogg',
+	//	'sound/mobs/humanoids/human/clap/clap3.ogg',
+	//	'sound/mobs/humanoids/human/clap/clap4.ogg',
+	// )
 	return pick(
 		'sound/mobs/humanoids/human/clap/clap1.ogg',
 		'sound/mobs/humanoids/human/clap/clap2.ogg',
 		'sound/mobs/humanoids/human/clap/clap3.ogg',
 		'sound/mobs/humanoids/human/clap/clap4.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/clap1.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/clap2.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/clap3.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/clap4.ogg',
 	)
 
 /datum/emote/living/carbon/crack

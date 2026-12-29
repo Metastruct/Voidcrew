@@ -91,7 +91,12 @@
 
 
 /datum/species/moth/get_laugh_sound(mob/living/carbon/human/moth)
-	return 'sound/mobs/humanoids/moth/moth_laugh1.ogg'
+	// PORT EDIT - CHANGE - BUBBER_EMOTES: added the Bubber moth laugh to the pool.
+	// ORIGINAL: return 'sound/mobs/humanoids/moth/moth_laugh1.ogg'
+	return pick(
+		'sound/mobs/humanoids/moth/moth_laugh1.ogg',
+		'modular_bubber/sound/skyrat/emotes/emotes/mothlaugh.ogg',
+	)
 
 /datum/species/moth/get_sigh_sound(mob/living/carbon/human/moth)
 	if(moth.physique == FEMALE)

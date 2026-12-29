@@ -74,6 +74,12 @@
 /datum/emote/living/carbon/human/scream/get_sound(mob/living/carbon/human/user)
 	if(!istype(user))
 		return
+	// PORT EDIT - ADDITION - BUBBER_EMOTES: the character's selected scream type wins.
+	// ORIGINAL: return user.dna.species.get_scream_sound(user)
+	if(user.selected_scream)
+		var/list/scream_sounds = (user.physique == FEMALE && length(user.selected_scream.female_screamsounds)) ? user.selected_scream.female_screamsounds : user.selected_scream.male_screamsounds
+		if(length(scream_sounds))
+			return pick(scream_sounds)
 	return user.dna.species.get_scream_sound(user)
 
 /datum/emote/living/carbon/human/scream/screech //If a human tries to screech it'll just scream.

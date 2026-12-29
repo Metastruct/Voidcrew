@@ -156,6 +156,8 @@
 	. = ..()
 
 	jump_animation(user)
+	// PORT EDIT - ADDITION - BUBBER_EMOTES: landing drift while jump-spamming.
+	apply_jump_landing_drift(user)
 
 	if(!isliving(user))
 		return

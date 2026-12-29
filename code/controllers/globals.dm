@@ -68,4 +68,5 @@ GLOBAL_REAL(GLOB, /datum/controller/global_vars)
 	// Someone make it so this call isn't necessary
 	make_datum_reference_lists()
 	port_make_body_marking_references() // PORT EDIT - ADDITION - BUBBER_BODY_MARKINGS
+	port_init_emote_voice_types() // PORT EDIT - ADDITION - BUBBER_EMOTES: fills GLOB.laugh_types/GLOB.scream_types for the emote voice-type preferences.
 
