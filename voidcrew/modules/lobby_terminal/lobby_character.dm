@@ -162,6 +162,8 @@ GLOBAL_LIST_EMPTY(lobby_char_static)
 				COOLDOWN_RESET(bark, bark_cooldown)
 				INVOKE_ASYNC(bark, TYPE_PROC_REF(/datum/preference_middleware/bark, play_bark), list(), user)
 			return TRUE
+		if("char_preview_emote_voice")
+			return char_preview_emote_voice(user, prefs, params)
 		if("char_role")
 			return char_set_role(user, prefs, params["category"], lobby_char_int(params["level"]))
 		if("char_quirk")
@@ -197,7 +199,54 @@ GLOBAL_LIST_EMPTY(lobby_char_static)
 			return FALSE
 		if("char_confirm")
 			return char_answer_confirm(user, prefs, !!lobby_char_int(params["ok"]))
+		if("char_open_old_menu")
+			// Escape hatch to tg's full character menu (the "old" PreferencesMenu), for the
+			// character settings the terminal's BODY tab doesn't carry. Same trio the
+			// "Open Character Preferences" verb uses; it opens as its own window and the
+			// terminal stays open behind it (char_sync_tg_window keeps the two in step).
+			prefs.current_window = PREFERENCE_TAB_CHARACTER_PREFERENCES
+			prefs.update_static_data(user)
+			prefs.ui_interact(user)
+			return TRUE
 	return FALSE
+
+/// Previews a laugh/scream pick's sound in the character editor, the way picking a bark voice
+/// plays it at once. Reads the type's gendered sound list (the same way the laugh/scream emotes
+/// do) and sends one straight to the user's client. params: key = character_laugh /
+/// character_scream, value = the picked type's name (a GLOB.laugh_types / GLOB.scream_types key).
+/datum/lobby_terminal/proc/char_preview_emote_voice(mob/user, datum/preferences/prefs, list/params)
+	SHOULD_NOT_SLEEP(TRUE)
+	var/key = params["key"]
+	var/value = params["value"]
+	if(!istext(key) || !istext(value))
+		return FALSE
+	var/is_laugh = key == "character_laugh"
+	var/typepath = is_laugh ? GLOB.laugh_types[value] : GLOB.scream_types[value]
+	if(!ispath(typepath))
+		return FALSE
+	var/list/male
+	var/list/female
+	if(is_laugh)
+		var/datum/laugh_type/L = new typepath
+		male = L.male_laughsounds
+		female = L.female_laughsounds
+		qdel(L)
+	else
+		var/datum/scream_type/S = new typepath
+		male = S.male_screamsounds
+		female = S.female_screamsounds
+		qdel(S)
+	// Mirror the laugh/scream emotes' gendered pick, off the character's gender preference.
+	var/gender = prefs.read_preference(/datum/preference/choiced/gender)
+	var/list/sounds
+	if(is_laugh)
+		sounds = (gender == MALE || !length(female)) ? male : female
+	else
+		sounds = (gender == FEMALE && length(female)) ? female : male
+	if(!length(sounds))
+		return FALSE
+	SEND_SOUND(user, sound(pick(sounds), volume = 70))
+	return TRUE
 
 /// Bookkeeping after any change to the character: rev, save timer, pushes to both windows, the preview.
 /datum/lobby_terminal/proc/char_edited(mob/user, datum/preferences/prefs)

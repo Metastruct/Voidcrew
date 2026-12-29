@@ -77,6 +77,11 @@ const LABELS: Record<string, string> = {
   voice_pack: 'VOICE',
   bark_speech_pitch: 'PITCH',
   bark_speech_speed: 'SPEED',
+  bark_pitch_range: 'VARIANCE',
+  character_laugh: 'LAUGH',
+  character_scream: 'SCREAM',
+  tts_voice: 'TTS VOICE',
+  tts_voice_pitch: 'TTS PITCH',
   skin_tone: 'SKIN',
   hairstyle_name: 'HAIR',
   hair_gradient: 'GRADIENT',
@@ -129,6 +134,8 @@ const NUMBERS: Record<string, { lo: number; hi: number; step: number }> = {
   age: { lo: AGE_MIN, hi: AGE_MAX, step: 1 },
   bark_speech_pitch: { lo: 0.4, hi: 2, step: 0.1 },
   bark_speech_speed: { lo: 4, hi: 16, step: 0.5 },
+  bark_pitch_range: { lo: 0.1, hi: 0.8, step: 0.01 },
+  tts_voice_pitch: { lo: -12, hi: 12, step: 1 },
 };
 
 export const labelOf = (key: string) =>
@@ -293,6 +300,9 @@ export function BodyListPick(props: { k: string }) {
         // A voice plays as it is picked (picking the current one plays it again).
         if (k === VOICE_KEY) {
           act('char_voice_play');
+        } else if (k === 'character_laugh' || k === 'character_scream') {
+          // Laugh/scream picks preview their sound the same way.
+          act('char_preview_emote_voice', { key: k, value: v });
         }
       }}
       onClose={closeSub}

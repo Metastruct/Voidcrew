@@ -378,6 +378,11 @@ export const IDENTITY_KEYS = [
   'voice_pack',
   'bark_speech_pitch',
   'bark_speech_speed',
+  'bark_pitch_range',
+  'character_laugh',
+  'character_scream',
+  'tts_voice',
+  'tts_voice_pitch',
 ] as const;
 
 /**

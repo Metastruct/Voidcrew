@@ -25,6 +25,7 @@ import {
   Big,
   BODY_Y,
   cut,
+  Key,
   Pager,
   Put,
   RPut,
@@ -143,7 +144,7 @@ export function CharFile(props: {
   ghost?: ReactNode;
 }) {
   const { cat, open, focus, switching, onSlot, ghost } = props;
-  const { data } = useBackend<LobbyData>();
+  const { act, data } = useBackend<LobbyData>();
   const { rows: M } = useGrid();
   const { quiet } = useChar();
   const char = data.char!;
@@ -262,8 +263,8 @@ export function CharFile(props: {
     ));
   }
 
-  // ---- the four blocks
-  const h = q((M - 7.75) / 4);
+  // ---- the four blocks (the work column reserves its bottom row for the OLD MENU key)
+  const h = q((M - 9.5) / 4);
   const p = h >= 4.75 ? 0.25 : 0.125;
   const L = clamp(Math.floor(h - 1.25 - 2 * p), 1, 6);
   const points = traitPoints(cat, char.quirks || []);
@@ -357,6 +358,17 @@ export function CharFile(props: {
         <>
           {nameNode}
           {blocks}
+          {/* Escape hatch to tg's full character menu (the "old" one), for the character
+              settings the BODY tab doesn't carry. Opens as its own window; the terminal
+              stays open behind it. */}
+          <Key
+            x={WORK_X + WORK_W - 13}
+            y={5.75 + 4 * (h + 0.25)}
+            w={13}
+            kind="box"
+            label="OLD MENU"
+            onClick={() => act('char_open_old_menu')}
+          />
         </>
       )}
       {/* Another file opening turns the page of the work column. */}
