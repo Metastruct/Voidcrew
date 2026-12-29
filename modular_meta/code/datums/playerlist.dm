@@ -66,6 +66,20 @@
 	var/mutable_appearance/appearance = new(character.appearance)
 	appearance.setDir(SOUTH)
 
+	// Height is drawn in-game with two cooperating pieces: per-overlay pixel offsets for
+	// upper/lower body items, and displacement-map filters that stretch the body sprite
+	// itself. getFlatIcon() can't apply filters, so the offsets alone would leave
+	// hair/eyes/hats floating off the unstretched base sprite. Strip the offsets back
+	// out (on copies - the live mob's overlays are shared with the appearance copy - so
+	// the player's real appearance is never touched) and let the sprite render as
+	// originally designed.
+	if(ishuman(character))
+		var/mob/living/carbon/human/human = character
+		var/list/height_offsets = GLOB.human_heights_to_offsets?["[human.mob_height]"]
+		if(length(height_offsets) && (height_offsets[1] || height_offsets[2]))
+			appearance.overlays = meta_strip_height_offsets(appearance.overlays, height_offsets[1], height_offsets[2])
+			appearance.underlays = meta_strip_height_offsets(appearance.underlays, height_offsets[1], height_offsets[2])
+
 	// `no_anim` keeps animated overlays (e.g. the typing indicator) from turning the flat
 	// icon into a multi-frame icon, which `icon2base64()` would export as every frame
 	// tiled side by side.
@@ -73,9 +87,36 @@
 	if(!rendered || !rendered.Width() || !rendered.Height())
 		return null
 
+	// getFlatIcon() ignores the mob's transform matrix, so scale the render by the
+	// character's body size to match how they actually look in-game.
+	if(character.current_size != 1)
+		rendered.Scale(
+			max(1, round(rendered.Width() * character.current_size)),
+			max(1, round(rendered.Height() * character.current_size)),
+		)
+
 	var/result = "data:image/png;base64,[icon2base64(rendered)]"
 	character.meta_headshot_cache = result
 	character.meta_headshot_cache_time = world.time
 	return result
+
+/// Recursively strips the `apply_height()` upper/lower body pixel offsets from a list of
+/// overlay appearances. Returns a new list of adjusted *copies* - `new(X.appearance)`
+/// copies the overlay list but shares the overlay objects with the live mob, so
+/// adjusting in place would corrupt the character's real on-screen appearance.
+/proc/meta_strip_height_offsets(list/overlays, upper, lower)
+	var/list/stripped = list()
+	for(var/image/overlay as anything in overlays)
+		var/image/copy = new(overlay)
+		if(copy.pixel_z == upper)
+			copy.pixel_z -= upper
+		else if(copy.pixel_z == lower)
+			copy.pixel_z -= lower
+		if(copy.overlays?.len)
+			copy.overlays = meta_strip_height_offsets(copy.overlays, upper, lower)
+		if(copy.underlays?.len)
+			copy.underlays = meta_strip_height_offsets(copy.underlays, upper, lower)
+		stripped += copy
+	return stripped
 
 #undef META_HEADSHOT_CACHE_TIME
